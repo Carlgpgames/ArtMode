@@ -1,0 +1,10 @@
+/dist/
+.venv/
+__pycache__/
+*.wgt
+*.p12
+*.pem
+*.key
+*.log
+.profiles.xml
+profiles.xml
