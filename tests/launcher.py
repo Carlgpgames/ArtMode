@@ -9,10 +9,10 @@ import sys
 with TemporaryDirectory() as tmp, sync_playwright() as pw:
     root = Path(tmp)
     with ZipFile(sys.argv[1]) as z:
-        assert set(z.namelist()) == {'index.html','config.xml','start.js','art.png','author-signature.xml','signature1.xml'}
+        assert set(z.namelist()) == {'index.html','config.xml','start.js','art-103.png','author-signature.xml','signature1.xml'}
         xml = ET.fromstring(z.read('config.xml'))
         assert xml.find('{*}name').text == 'ArtMode'
-        assert xml.find('{*}icon').get('src') == 'art.png'
+        assert xml.find('{*}icon').get('src') == 'art-103.png'
         assert [n.get('name') for n in xml.findall('{*}privilege')]==['http://tizen.org/privilege/application.launch']
         z.extractall(root)
     browser=pw.chromium.launch(headless=True, executable_path=os.getenv("CHROMIUM_PATH"))
@@ -20,7 +20,7 @@ with TemporaryDirectory() as tmp, sync_playwright() as pw:
     assert xml.find('{*}application').get('id') == 'KArtMode01.ArtMode'
     assert xml.find('{*}application').get('package') == 'KArtMode01'
     assert all((root/name).read_bytes() == (Path(__file__).resolve().parents[1]/'widget'/name).read_bytes()
-               for name in ('index.html','config.xml','start.js','art.png'))
+               for name in ('index.html','config.xml','start.js','art-103.png'))
     errors=[]; req=[]
     page.on('pageerror',lambda e:errors.append(e.name))
     page.on('request',lambda r:req.append(r.url.split(':')[0]))

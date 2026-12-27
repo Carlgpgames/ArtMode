@@ -1,6 +1,6 @@
 # ArtMode
 
-<img src="widget/art.png" width="88" height="88" align="right" alt="ArtMode launcher icon">
+<img src="widget/art-103.png" width="88" height="88" align="right" alt="ArtMode launcher icon">
 
 ArtMode is a shortcut to the built-in Samsung Art app on compatible Tizen TVs. Open **ArtMode** from the TV's app list to go straight to the artwork, even when Samsung's own shortcut is missing from the home screen.
 
@@ -14,7 +14,7 @@ The launcher calls `org.tizen.art-app` once when it becomes visible. It exits af
 
 ## Installation
 
-1. Download **ArtMode-1.0.2.wgt** from [Releases](https://github.com/Carlgpgames/ArtMode/releases/latest) to your phone. Choose the WGT file under **Assets**.
+1. Download **ArtMode-1.0.3.wgt** from [Releases](https://github.com/Carlgpgames/ArtMode/releases/latest) to your phone. Choose the WGT file under **Assets**.
 2. Connect your phone and TV to the same network. Set up the TV for developer installation as directed by Apps2Samsung.
 3. In **Apps2Samsung**, select the TV, open the downloaded WGT and follow the signing and installation prompts. Use a signing profile authorized for your TV.
 4. Open **ArtMode** on the TV. Once Samsung's Art app opens, use its controls to choose artwork.
@@ -42,13 +42,13 @@ python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install playwright
 python -m playwright install chromium
-python tests/launcher.py dist/ArtMode-1.0.2.wgt
+python tests/launcher.py dist/ArtMode-1.0.3.wgt
 ```
 
 The tests compare the packaged files with the source and use a simulated Tizen API in Chromium to check launch timing, handoff, retry, timeout, access errors, Back and offline operation. They cannot establish compatibility with a particular TV.
 
 ## Distribution
 
-The author grants Apps2Samsung permission to distribute ArtMode 1.0.2 through its community catalog and TV-Store, including repackaging and signing the widget for installation on users' TVs. The launcher is free. Its original landscape icon is included in [SVG format](design/art.svg).
+The author grants Apps2Samsung permission to distribute ArtMode versions 1.0.2 and 1.0.3 through its community catalog and TV-Store, including repackaging and signing the widget for installation on users' TVs. The launcher is free. Its original easel icon is included in [SVG format](design/art.svg).
 
 This is an independent project with no affiliation to Samsung. Samsung's Art app and artwork are not included. Samsung trademarks belong to their respective owners.
